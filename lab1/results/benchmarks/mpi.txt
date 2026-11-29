@@ -1,0 +1,210 @@
+MPI: processes=1, run=1
+Temperature grid saved to results/temperature_mpi.csv
+Grid size: 200 x 200
+Processes: 1
+Iterations: 56457
+Final difference: 9.99991495831409e-06
+Execution time: 5.477839537000000 seconds
+MPI: processes=1, run=2
+Temperature grid saved to results/temperature_mpi.csv
+Grid size: 200 x 200
+Processes: 1
+Iterations: 56457
+Final difference: 9.99991495831409e-06
+Execution time: 5.427441513000000 seconds
+MPI: processes=1, run=3
+Temperature grid saved to results/temperature_mpi.csv
+Grid size: 200 x 200
+Processes: 1
+Iterations: 56457
+Final difference: 9.99991495831409e-06
+Execution time: 5.506826306000000 seconds
+MPI: processes=1, run=4
+Temperature grid saved to results/temperature_mpi.csv
+Grid size: 200 x 200
+Processes: 1
+Iterations: 56457
+Final difference: 9.99991495831409e-06
+Execution time: 5.520695594000000 seconds
+MPI: processes=1, run=5
+Temperature grid saved to results/temperature_mpi.csv
+Grid size: 200 x 200
+Processes: 1
+Iterations: 56457
+Final difference: 9.99991495831409e-06
+Execution time: 5.514177841000000 seconds
+MPI: processes=2, run=1
+Temperature grid saved to results/temperature_mpi.csv
+Grid size: 200 x 200
+Processes: 2
+Iterations: 56457
+Final difference: 9.99991495831409e-06
+Execution time: 2.997845413000000 seconds
+MPI: processes=2, run=2
+Temperature grid saved to results/temperature_mpi.csv
+Grid size: 200 x 200
+Processes: 2
+Iterations: 56457
+Final difference: 9.99991495831409e-06
+Execution time: 2.946908158000000 seconds
+MPI: processes=2, run=3
+Temperature grid saved to results/temperature_mpi.csv
+Grid size: 200 x 200
+Processes: 2
+Iterations: 56457
+Final difference: 9.99991495831409e-06
+Execution time: 2.947254379000000 seconds
+MPI: processes=2, run=4
+Temperature grid saved to results/temperature_mpi.csv
+Grid size: 200 x 200
+Processes: 2
+Iterations: 56457
+Final difference: 9.99991495831409e-06
+Execution time: 2.882041865000000 seconds
+MPI: processes=2, run=5
+Temperature grid saved to results/temperature_mpi.csv
+Grid size: 200 x 200
+Processes: 2
+Iterations: 56457
+Final difference: 9.99991495831409e-06
+Execution time: 2.893193936000000 seconds
+MPI: processes=4, run=1
+Temperature grid saved to results/temperature_mpi.csv
+Grid size: 200 x 200
+Processes: 4
+Iterations: 56457
+Final difference: 9.99991495831409e-06
+Execution time: 1.775630244000000 seconds
+MPI: processes=4, run=2
+Temperature grid saved to results/temperature_mpi.csv
+Grid size: 200 x 200
+Processes: 4
+Iterations: 56457
+Final difference: 9.99991495831409e-06
+Execution time: 1.784702592000000 seconds
+MPI: processes=4, run=3
+Temperature grid saved to results/temperature_mpi.csv
+Grid size: 200 x 200
+Processes: 4
+Iterations: 56457
+Final difference: 9.99991495831409e-06
+Execution time: 1.760908851000000 seconds
+MPI: processes=4, run=4
+Temperature grid saved to results/temperature_mpi.csv
+Grid size: 200 x 200
+Processes: 4
+Iterations: 56457
+Final difference: 9.99991495831409e-06
+Execution time: 1.841720569000000 seconds
+MPI: processes=4, run=5
+Temperature grid saved to results/temperature_mpi.csv
+Grid size: 200 x 200
+Processes: 4
+Iterations: 56457
+Final difference: 9.99991495831409e-06
+Execution time: 1.964923801000000 seconds
+MPI: processes=6, run=1
+Temperature grid saved to results/temperature_mpi.csv
+Grid size: 200 x 200
+Processes: 6
+Iterations: 56457
+Final difference: 9.99991495831409e-06
+Execution time: 1.444993471000000 seconds
+MPI: processes=6, run=2
+Temperature grid saved to results/temperature_mpi.csv
+Grid size: 200 x 200
+Processes: 6
+Iterations: 56457
+Final difference: 9.99991495831409e-06
+Execution time: 1.600590463000000 seconds
+MPI: processes=6, run=3
+Temperature grid saved to results/temperature_mpi.csv
+Grid size: 200 x 200
+Processes: 6
+Iterations: 56457
+Final difference: 9.99991495831409e-06
+Execution time: 1.500766165000000 seconds
+MPI: processes=6, run=4
+Temperature grid saved to results/temperature_mpi.csv
+Grid size: 200 x 200
+Processes: 6
+Iterations: 56457
+Final difference: 9.99991495831409e-06
+Execution time: 1.516106917000000 seconds
+MPI: processes=6, run=5
+Temperature grid saved to results/temperature_mpi.csv
+Grid size: 200 x 200
+Processes: 6
+Iterations: 56457
+Final difference: 9.99991495831409e-06
+Execution time: 1.506798798000000 seconds
+MPI: processes=8, run=1
+Temperature grid saved to results/temperature_mpi.csv
+Grid size: 200 x 200
+Processes: 8
+Iterations: 56457
+Final difference: 9.99991495831409e-06
+Execution time: 1.366336731000000 seconds
+MPI: processes=8, run=2
+Temperature grid saved to results/temperature_mpi.csv
+Grid size: 200 x 200
+Processes: 8
+Iterations: 56457
+Final difference: 9.99991495831409e-06
+Execution time: 1.344196110000000 seconds
+MPI: processes=8, run=3
+Temperature grid saved to results/temperature_mpi.csv
+Grid size: 200 x 200
+Processes: 8
+Iterations: 56457
+Final difference: 9.99991495831409e-06
+Execution time: 1.344558556000000 seconds
+MPI: processes=8, run=4
+Temperature grid saved to results/temperature_mpi.csv
+Grid size: 200 x 200
+Processes: 8
+Iterations: 56457
+Final difference: 9.99991495831409e-06
+Execution time: 1.364900658000000 seconds
+MPI: processes=8, run=5
+Temperature grid saved to results/temperature_mpi.csv
+Grid size: 200 x 200
+Processes: 8
+Iterations: 56457
+Final difference: 9.99991495831409e-06
+Execution time: 1.386169578000000 seconds
+MPI: processes=12, run=1
+Temperature grid saved to results/temperature_mpi.csv
+Grid size: 200 x 200
+Processes: 12
+Iterations: 56457
+Final difference: 9.99991495831409e-06
+Execution time: 1.699511151000000 seconds
+MPI: processes=12, run=2
+Temperature grid saved to results/temperature_mpi.csv
+Grid size: 200 x 200
+Processes: 12
+Iterations: 56457
+Final difference: 9.99991495831409e-06
+Execution time: 1.998631724000000 seconds
+MPI: processes=12, run=3
+Temperature grid saved to results/temperature_mpi.csv
+Grid size: 200 x 200
+Processes: 12
+Iterations: 56457
+Final difference: 9.99991495831409e-06
+Execution time: 1.695760879000000 seconds
+MPI: processes=12, run=4
+Temperature grid saved to results/temperature_mpi.csv
+Grid size: 200 x 200
+Processes: 12
+Iterations: 56457
+Final difference: 9.99991495831409e-06
+Execution time: 1.746345223000000 seconds
+MPI: processes=12, run=5
+Temperature grid saved to results/temperature_mpi.csv
+Grid size: 200 x 200
+Processes: 12
+Iterations: 56457
+Final difference: 9.99991495831409e-06
+Execution time: 1.774770290000000 seconds

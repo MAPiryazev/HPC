@@ -1,0 +1,30 @@
+Sequential run 1
+./bin/sequential 200 1e-5
+Grid size: 200 x 200
+Iterations: 56457
+Final difference: 0.000009999914958
+Execution time: 2.874185109000000 seconds
+Sequential run 2
+./bin/sequential 200 1e-5
+Grid size: 200 x 200
+Iterations: 56457
+Final difference: 0.000009999914958
+Execution time: 2.743761641000000 seconds
+Sequential run 3
+./bin/sequential 200 1e-5
+Grid size: 200 x 200
+Iterations: 56457
+Final difference: 0.000009999914958
+Execution time: 2.827857619000000 seconds
+Sequential run 4
+./bin/sequential 200 1e-5
+Grid size: 200 x 200
+Iterations: 56457
+Final difference: 0.000009999914958
+Execution time: 2.976415865000000 seconds
+Sequential run 5
+./bin/sequential 200 1e-5
+Grid size: 200 x 200
+Iterations: 56457
+Final difference: 0.000009999914958
+Execution time: 2.813132204000000 seconds
