@@ -97,6 +97,8 @@ void saveGrid(const Grid& grid, int n) {
 int main(int argc, char* argv[]) {
     int n = 500;
     double epsilon = 1e-5;
+    int maxIterations = 100000;
+    bool saveOutput = true;
 
     if (argc >= 2) {
         n = std::atoi(argv[1]);
@@ -106,7 +108,14 @@ int main(int argc, char* argv[]) {
         epsilon = std::atof(argv[2]);
     }
 
-    if (n < 3 || epsilon <= 0.0) {
+    if (argc >= 4) {
+        maxIterations = std::atoi(argv[3]);
+    }
+    if (argc >= 5) {
+        saveOutput = std::atoi(argv[4]) != 0;
+    }
+
+    if (n < 3 || !std::isfinite(epsilon) || epsilon <= 0.0 || maxIterations <= 0) {
         std::cerr << "Invalid parameters\n";
         return 1;
     }
@@ -120,8 +129,6 @@ int main(int argc, char* argv[]) {
 
     int iterations = 0;
     double maxDiff = 0.0;
-
-    const int maxIterations = 100000;
 
     auto start = std::chrono::high_resolution_clock::now();
 
@@ -141,12 +148,16 @@ int main(int argc, char* argv[]) {
         finish - start
     ).count();
 
-    saveGrid(current, n);
+    if (saveOutput) {
+        saveGrid(current, n);
+    }
 
     std::cout << std::fixed << std::setprecision(15);
     std::cout << "Grid size: " << n << " x " << n << "\n";
     std::cout << "Iterations: " << iterations << "\n";
-    std::cout << "Final difference: " << maxDiff << "\n";
+    std::cout << "Converged: " << (maxDiff < epsilon ? "yes" : "no") << "\n";
+    std::cout << "Final difference: " << std::scientific << std::setprecision(17) << maxDiff << "\n";
+    std::cout << std::fixed << std::setprecision(15);
     std::cout << "Execution time: " << elapsed << " seconds\n";
 
     return 0;

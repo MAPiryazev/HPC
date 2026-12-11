@@ -18,11 +18,16 @@ int main(int argc, char** argv) {
 
     int n = 500;
     double epsilon = 1e-5;
+    int maxIterations = 100000;
+    bool saveOutput = true;
 
     if (argc > 1) n = std::atoi(argv[1]);
     if (argc > 2) epsilon = std::atof(argv[2]);
+    if (argc > 3) maxIterations = std::atoi(argv[3]);
+    if (argc > 4) saveOutput = std::atoi(argv[4]) != 0;
 
-    if (n < 3 || epsilon <= 0 || size > n - 2) {
+    if (n < 3 || !std::isfinite(epsilon) || epsilon <= 0 ||
+        maxIterations <= 0 || size > n - 2) {
         if (rank == 0) {
             std::cerr << "Invalid grid size, epsilon or process count\n";
         }
@@ -72,7 +77,6 @@ int main(int argc, char** argv) {
     // Для внутренних процессов начальные halo-строки будут заполнены обменом
     double globalDiff = std::numeric_limits<double>::infinity();
     int iterations = 0;
-    const int maxIterations = 100000;
 
     MPI_Barrier(MPI_COMM_WORLD);
     double startTime = MPI_Wtime();
@@ -141,84 +145,89 @@ int main(int argc, char** argv) {
         0, MPI_COMM_WORLD
     );
 
-    // Подготовка параметров для сбора строк
-    std::vector<int> recvCounts(size);
-    std::vector<int> displacements(size);
+    if (saveOutput) {
+        // Подготовка параметров для сбора строк
+        std::vector<int> recvCounts(size);
+        std::vector<int> displacements(size);
 
-    for (int r = 0; r < size; ++r) {
-        int rows = baseRows + (r < remainder ? 1 : 0);
-        int firstRow = 1 + r * baseRows + std::min(r, remainder);
+        for (int r = 0; r < size; ++r) {
+            int rows = baseRows + (r < remainder ? 1 : 0);
+            int firstRow = 1 + r * baseRows + std::min(r, remainder);
 
-        recvCounts[r] = rows * n;
-        displacements[r] = firstRow * n;
-    }
-
-    // Полная сетка создаётся только на процессе 0
-    std::vector<double> fullGrid;
-
-    if (rank == 0) {
-        fullGrid.resize(n * n, 0.0);
-
-        // Верхняя и нижняя границы
-        for (int j = 0; j < n; ++j) {
-            fullGrid[j] = top;
-            fullGrid[(n - 1) * n + j] = bottom;
+            recvCounts[r] = rows * n;
+            displacements[r] = firstRow * n;
         }
 
-        // Левая и правая границы
-        for (int i = 0; i < n; ++i) {
-            fullGrid[i * n] = left;
-            fullGrid[i * n + n - 1] = right;
-        }
+        // Полная сетка создаётся только на процессе 0
+        std::vector<double> fullGrid;
 
-        // Углы
-        fullGrid[0] = (top + left) / 2.0;
-        fullGrid[n - 1] = (top + right) / 2.0;
-        fullGrid[(n - 1) * n] = (bottom + left) / 2.0;
-        fullGrid[n * n - 1] = (bottom + right) / 2.0;
-    }
+        if (rank == 0) {
+            fullGrid.resize(n * n, 0.0);
 
-    // Сбор внутренних строк со всех процессов
-    MPI_Gatherv(
-        current.data() + n,
-        localRows * n,
-        MPI_DOUBLE,
-        rank == 0 ? fullGrid.data() : nullptr,
-        recvCounts.data(),
-        displacements.data(),
-        MPI_DOUBLE,
-        0,
-        MPI_COMM_WORLD
-    );
-
-    // Сохранение полной сетки
-    if (rank == 0) {
-        std::ofstream file("results/temperature_mpi.csv");
-
-        if (!file.is_open()) {
-            std::cerr << "Cannot open MPI output file\n";
-        } else {
-            file << std::fixed << std::setprecision(15);
-
-            for (int i = 0; i < n; ++i) {
-                for (int j = 0; j < n; ++j) {
-                    file << fullGrid[i * n + j];
-
-                    if (j != n - 1) {
-                        file << ",";
-                    }
-                }
-                file << "\n";
+            // Верхняя и нижняя границы
+            for (int j = 0; j < n; ++j) {
+                fullGrid[j] = top;
+                fullGrid[(n - 1) * n + j] = bottom;
             }
 
-            std::cout << "Temperature grid saved to results/temperature_mpi.csv\n";
+            // Левая и правая границы
+            for (int i = 0; i < n; ++i) {
+                fullGrid[i * n] = left;
+                fullGrid[i * n + n - 1] = right;
+            }
+
+            // Углы
+            fullGrid[0] = (top + left) / 2.0;
+            fullGrid[n - 1] = (top + right) / 2.0;
+            fullGrid[(n - 1) * n] = (bottom + left) / 2.0;
+            fullGrid[n * n - 1] = (bottom + right) / 2.0;
         }
 
+        // Сбор внутренних строк со всех процессов
+        MPI_Gatherv(
+            current.data() + n,
+            localRows * n,
+            MPI_DOUBLE,
+            rank == 0 ? fullGrid.data() : nullptr,
+            recvCounts.data(),
+            displacements.data(),
+            MPI_DOUBLE,
+            0,
+            MPI_COMM_WORLD
+        );
+
+        // Сохранение полной сетки
+        if (rank == 0) {
+            std::ofstream file("results/temperature_mpi.csv");
+
+            if (!file.is_open()) {
+                std::cerr << "Cannot open MPI output file\n";
+            } else {
+                file << std::fixed << std::setprecision(15);
+
+                for (int i = 0; i < n; ++i) {
+                    for (int j = 0; j < n; ++j) {
+                        file << fullGrid[i * n + j];
+
+                        if (j != n - 1) {
+                            file << ",";
+                        }
+                    }
+                    file << "\n";
+                }
+
+                std::cout << "Temperature grid saved to results/temperature_mpi.csv\n";
+            }
+        }
+    }
+
+    if (rank == 0) {
         std::cout << "Grid size: " << n << " x " << n << '\n';
         std::cout << "Processes: " << size << '\n';
         std::cout << "Iterations: " << iterations << '\n';
+        std::cout << "Converged: " << (globalDiff < epsilon ? "yes" : "no") << '\n';
         std::cout << "Final difference: "
-                  << std::setprecision(15) << globalDiff << '\n';
+                  << std::scientific << std::setprecision(17) << globalDiff << '\n';
         std::cout << "Execution time: "
                   << std::fixed << std::setprecision(15)
                   << elapsed << " seconds\n";
