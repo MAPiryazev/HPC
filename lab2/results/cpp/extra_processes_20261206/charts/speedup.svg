@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="560" viewBox="0 0 920 560">
+<rect width="100%" height="100%" fill="white"/>
+<text x="460.0" y="28" text-anchor="middle" font-family="Arial" font-size="22" font-weight="bold">Ускорение MPI-реализации</text>
+<line x1="86" y1="54" x2="86" y2="482" stroke="#222" stroke-width="1.5"/>
+<line x1="86" y1="482" x2="730" y2="482" stroke="#222" stroke-width="1.5"/>
+<line x1="86" y1="482.00" x2="730" y2="482.00" stroke="#e5e5e5"/>
+<text x="76" y="486.00" text-anchor="end" font-family="Arial" font-size="12">0</text>
+<line x1="86" y1="396.40" x2="730" y2="396.40" stroke="#e5e5e5"/>
+<text x="76" y="400.40" text-anchor="end" font-family="Arial" font-size="12">1.37</text>
+<line x1="86" y1="310.80" x2="730" y2="310.80" stroke="#e5e5e5"/>
+<text x="76" y="314.80" text-anchor="end" font-family="Arial" font-size="12">2.75</text>
+<line x1="86" y1="225.20" x2="730" y2="225.20" stroke="#e5e5e5"/>
+<text x="76" y="229.20" text-anchor="end" font-family="Arial" font-size="12">4.12</text>
+<line x1="86" y1="139.60" x2="730" y2="139.60" stroke="#e5e5e5"/>
+<text x="76" y="143.60" text-anchor="end" font-family="Arial" font-size="12">5.49</text>
+<line x1="86" y1="54.00" x2="730" y2="54.00" stroke="#e5e5e5"/>
+<text x="76" y="58.00" text-anchor="end" font-family="Arial" font-size="12">6.87</text>
+<line x1="86.00" y1="482" x2="86.00" y2="488" stroke="#222"/>
+<text x="86.00" y="506" text-anchor="middle" font-family="Arial" font-size="13">1</text>
+<line x1="386.53" y1="482" x2="386.53" y2="488" stroke="#222"/>
+<text x="386.53" y="506" text-anchor="middle" font-family="Arial" font-size="13">8</text>
+<line x1="472.40" y1="482" x2="472.40" y2="488" stroke="#222"/>
+<text x="472.40" y="506" text-anchor="middle" font-family="Arial" font-size="13">10</text>
+<line x1="558.27" y1="482" x2="558.27" y2="488" stroke="#222"/>
+<text x="558.27" y="506" text-anchor="middle" font-family="Arial" font-size="13">12</text>
+<line x1="644.13" y1="482" x2="644.13" y2="488" stroke="#222"/>
+<text x="644.13" y="506" text-anchor="middle" font-family="Arial" font-size="13">14</text>
+<line x1="730.00" y1="482" x2="730.00" y2="488" stroke="#222"/>
+<text x="730.00" y="506" text-anchor="middle" font-family="Arial" font-size="13">16</text>
+<text x="408.0" y="536" text-anchor="middle" font-family="Arial" font-size="15">Число MPI-процессов</text>
+<text x="20" y="268.0" text-anchor="middle" font-family="Arial" font-size="15" transform="rotate(-90 20 268.0)">Ускорение</text>
+<polyline fill="none" stroke="#257de0" stroke-width="2.6" stroke-dasharray="" points="86.00,419.66 386.53,201.35 472.40,208.39 558.27,191.56 644.13,361.19 730.00,453.26"/>
+<circle cx="86.00" cy="419.66" r="5" fill="#257de0"><title>N=4000, p=1, speedup=1.000000</title></circle>
+<circle cx="386.53" cy="201.35" r="5" fill="#257de0"><title>N=4000, p=8, speedup=4.502000</title></circle>
+<circle cx="472.40" cy="208.39" r="5" fill="#257de0"><title>N=4000, p=10, speedup=4.389000</title></circle>
+<circle cx="558.27" cy="191.56" r="5" fill="#257de0"><title>N=4000, p=12, speedup=4.659000</title></circle>
+<circle cx="644.13" cy="361.19" r="5" fill="#257de0"><title>N=4000, p=14, speedup=1.938000</title></circle>
+<circle cx="730.00" cy="453.26" r="5" fill="#257de0"><title>N=4000, p=16, speedup=0.461000</title></circle>
+<polyline fill="none" stroke="#f47230" stroke-width="2.6" stroke-dasharray="8 4" points="86.00,419.66 386.53,178.03 472.40,163.82 558.27,99.86 644.13,327.90 730.00,358.94"/>
+<circle cx="86.00" cy="419.66" r="5" fill="#f47230"><title>N=8000, p=1, speedup=1.000000</title></circle>
+<circle cx="386.53" cy="178.03" r="5" fill="#f47230"><title>N=8000, p=8, speedup=4.876000</title></circle>
+<circle cx="472.40" cy="163.82" r="5" fill="#f47230"><title>N=8000, p=10, speedup=5.104000</title></circle>
+<circle cx="558.27" cy="99.86" r="5" fill="#f47230"><title>N=8000, p=12, speedup=6.130000</title></circle>
+<circle cx="644.13" cy="327.90" r="5" fill="#f47230"><title>N=8000, p=14, speedup=2.472000</title></circle>
+<circle cx="730.00" cy="358.94" r="5" fill="#f47230"><title>N=8000, p=16, speedup=1.974000</title></circle>
+<text x="764" y="62" font-family="Arial" font-size="14" font-weight="bold">Размер графа</text>
+<line x1="764" y1="72" x2="792" y2="72" stroke="#257de0" stroke-width="3" stroke-dasharray=""/>
+<circle cx="778" cy="72" r="4" fill="#257de0"/>
+<text x="802" y="77" font-family="Arial" font-size="14">N = 4000</text>
+<line x1="764" y1="100" x2="792" y2="100" stroke="#f47230" stroke-width="3" stroke-dasharray="8 4"/>
+<circle cx="778" cy="100" r="4" fill="#f47230"/>
+<text x="802" y="105" font-family="Arial" font-size="14">N = 8000</text>
+</svg>
