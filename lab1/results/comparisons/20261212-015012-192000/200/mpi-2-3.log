@@ -1,0 +1,7 @@
+$ mpirun --use-hwthread-cpus --oversubscribe -np 2 /home/michael/HPC_course/lab1/.compare-bin/parallel 200 1e-05 1000000 0
+Grid size: 200 x 200
+Processes: 2
+Iterations: 56457
+Converged: yes
+Final difference: 9.99991495831409338e-06
+Execution time: 3.901776496000000 seconds

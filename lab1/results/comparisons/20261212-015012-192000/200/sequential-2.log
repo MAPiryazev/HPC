@@ -1,0 +1,6 @@
+$ /home/michael/HPC_course/lab1/.compare-bin/sequential 200 1e-05 1000000 0
+Grid size: 200 x 200
+Iterations: 56457
+Converged: yes
+Final difference: 9.99991495831409338e-06
+Execution time: 3.129067863000000 seconds

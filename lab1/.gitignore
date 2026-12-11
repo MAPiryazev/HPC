@@ -1,4 +1,3 @@
 # Local benchmark builds and measurements
 .compare-bin/
-results/comparisons/
 __pycache__/
